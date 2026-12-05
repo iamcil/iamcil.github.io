@@ -10,6 +10,11 @@
     "website": "https://iamcil.github.io/arcade"
   },
   {
+    "name": "deck",
+    "repo": "https://github.com/iamcil/deck",
+    "website": "https://iamcil.github.io/deck"
+  },
+  {
     "name": "kit",
     "repo": "https://github.com/iamcil/kit",
     "website": "https://iamcil.github.io/kit/"
