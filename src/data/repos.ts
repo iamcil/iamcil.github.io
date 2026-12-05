@@ -1,3 +1,12 @@
+import reposJson from '../../repos.json';
+
+export interface RepoEntry {
+  name: string;
+  repo: string;
+  website?: string;
+  download?: string;
+}
+
 export interface ExternalRepo {
   id: string;
   name: string;
@@ -11,17 +20,12 @@ export const PROFILE = {
   githubUrl: 'https://github.com/iamcil',
 } as const;
 
-export const EXTERNAL_REPOS: ExternalRepo[] = [
-  {
-    id: 'tuno',
-    name: 'tuno',
-    repoUrl: 'https://github.com/iamcil/tuno',
-    deployUrl: 'https://iamcil.github.io/tuno/',
-  },
-  {
-    id: 'aeon',
-    name: 'aeon',
-    repoUrl: 'https://github.com/iamcil/aeon',
-    downloadUrl: 'https://github.com/iamcil/aeon/releases',
-  },
-];
+export const EXTERNAL_REPOS: ExternalRepo[] = (reposJson as RepoEntry[])
+  .map((entry, index) => ({
+    id: `${entry.name}-${index}`,
+    name: entry.name,
+    repoUrl: entry.repo,
+    deployUrl: entry.website,
+    downloadUrl: entry.download,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));

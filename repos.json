@@ -1,0 +1,27 @@
+[
+  {
+    "name": "aeon",
+    "repo": "https://github.com/iamcil/aeon",
+    "download": "https://github.com/iamcil/aeon/releases"
+  },
+  {
+    "name": "arcade",
+    "repo": "https://github.com/iamcil/arcade",
+    "website": "https://iamcil.github.io/arcade"
+  },
+  {
+    "name": "kit",
+    "repo": "https://github.com/iamcil/kit",
+    "website": "https://iamcil.github.io/kit/"
+  },
+  {
+    "name": "spool",
+    "repo": "https://github.com/iamcil/spool",
+    "download": "https://github.com/iamcil/spool/releases/"
+  },
+  {
+    "name": "tuno",
+    "repo": "https://github.com/iamcil/tuno",
+    "website": "https://iamcil.github.io/tuno/"
+  }
+]
