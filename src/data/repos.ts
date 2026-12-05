@@ -5,6 +5,7 @@ export interface RepoEntry {
   repo: string;
   website?: string;
   download?: string;
+  category?: 'web' | 'download';
 }
 
 export interface ExternalRepo {
@@ -13,6 +14,7 @@ export interface ExternalRepo {
   repoUrl: string;
   deployUrl?: string;
   downloadUrl?: string;
+  category?: 'web' | 'download';
 }
 
 export const PROFILE = {
@@ -27,5 +29,14 @@ export const EXTERNAL_REPOS: ExternalRepo[] = (reposJson as RepoEntry[])
     repoUrl: entry.repo,
     deployUrl: entry.website,
     downloadUrl: entry.download,
+    category: entry.category,
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
+
+export const WEB_REPOS: ExternalRepo[] = EXTERNAL_REPOS.filter(
+  (repo) => repo.category === 'web' || (!repo.category && Boolean(repo.deployUrl))
+);
+
+export const DOWNLOAD_REPOS: ExternalRepo[] = EXTERNAL_REPOS.filter(
+  (repo) => repo.category === 'download' || (!repo.category && Boolean(repo.downloadUrl))
+);

@@ -1,8 +1,13 @@
 import { Github } from 'lucide-react';
 import { RepoCard } from './components/RepoCard';
-import { EXTERNAL_REPOS, PROFILE } from './data/repos';
+import { DOWNLOAD_REPOS, PROFILE, WEB_REPOS } from './data/repos';
 
 export function App() {
+  const categories = [
+    { id: 'web', label: 'Web', repos: WEB_REPOS },
+    { id: 'download', label: 'Download', repos: DOWNLOAD_REPOS },
+  ].filter((category) => category.repos.length > 0);
+
   return (
     <div className="min-h-screen bg-canvas text-ink-primary flex items-center justify-center px-6 py-16">
       <main className="w-full max-w-lg space-y-6">
@@ -23,14 +28,19 @@ export function App() {
           </a>
         </header>
 
-        <section
-          aria-label="Repositories"
-          className="rounded-xl border border-line bg-surface divide-y divide-line-subtle"
-        >
-          {EXTERNAL_REPOS.map((repo) => (
-            <RepoCard key={repo.id} repo={repo} />
+        <div className="space-y-6">
+          {categories.map((category) => (
+            <section
+              key={category.id}
+              aria-label={category.label}
+              className="rounded-xl border border-line bg-surface divide-y divide-line-subtle"
+            >
+              {category.repos.map((repo) => (
+                <RepoCard key={repo.id} repo={repo} />
+              ))}
+            </section>
           ))}
-        </section>
+        </div>
       </main>
     </div>
   );
