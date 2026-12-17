@@ -15,6 +15,11 @@
     "website": "https://iamcil.github.io/deck"
   },
   {
+    "name": "kanban",
+    "repo": "https://github.com/iamcil/kanban",
+    "website": "https://iamcil.github.io/kanban"
+  },
+  {
     "name": "spool",
     "repo": "https://github.com/iamcil/spool",
     "download": "https://github.com/iamcil/spool/releases/"
