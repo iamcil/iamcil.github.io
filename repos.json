@@ -20,6 +20,11 @@
     "website": "https://iamcil.github.io/kanban"
   },
   {
+    "name": "knowledge.db",
+    "repo": "https://github.com/iamcil/knowledge.db",
+    "website": "https://iamcil.github.io/knowledge.db"
+  },
+  {
     "name": "spool",
     "repo": "https://github.com/iamcil/spool",
     "download": "https://github.com/iamcil/spool/releases/"
